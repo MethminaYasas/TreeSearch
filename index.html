@@ -2,28 +2,49 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Tree Search System</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
+
     <div class="container">
 
-        <h1>🌳 Tree Search System</h1>
+
+        <!-- ========================= -->
+        <!-- TITLE -->
+        <!-- ========================= -->
+
+        <h1>
+            🌳 Tree Search System
+        </h1>
+
 
         <p class="subtitle">
             Enter the Tree Number to find tree details
         </p>
 
 
-        <!-- Search -->
+
+        <!-- ========================= -->
+        <!-- SEARCH -->
+        <!-- ========================= -->
 
         <div class="search-box">
+
 
             <input
                 type="text"
@@ -32,50 +53,142 @@
                 autocomplete="off"
             >
 
-            <button onclick="searchTree()">
+
+            <button
+                onclick="searchTree()"
+            >
                 Search
             </button>
 
+
         </div>
 
 
-        <!-- Result -->
+
+        <!-- ========================= -->
+        <!-- DATA STATUS -->
+        <!-- ========================= -->
+
+        <div class="data-update">
+
+
+            <span id="dataStatus">
+                Loading data...
+            </span>
+
+
+            <button
+                onclick="refreshData()"
+            >
+                🔄 Refresh Data
+            </button>
+
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- RESULT -->
+        <!-- ========================= -->
 
         <div class="result">
 
-            <h2>Tree Details</h2>
 
-            <p>
-                <strong>Tree Number:</strong>
-                <span id="resultNumber">-</span>
-            </p>
+            <h2>
+                Tree Details
+            </h2>
 
-            <p>
-                <strong>Tree Name:</strong>
-                <span id="resultName">-</span>
-            </p>
 
-            <p>
-                <strong>Price:</strong>
-                Rs. <span id="resultPrice">-</span>
-            </p>
+            <div class="detail-row">
 
-            <p>
-                <strong>Discount:</strong>
-                Rs. <span id="resultDiscount">-</span>
-            </p>
+                <strong>
+                    Tree Number
+                </strong>
 
-            <p class="last-price">
-                <strong>Last Price:</strong>
-                Rs. <span id="resultLastPrice">-</span>
-            </p>
+                <span id="resultNumber">
+                    -
+                </span>
+
+            </div>
+
+
+
+            <div class="detail-row">
+
+                <strong>
+                    Tree Name
+                </strong>
+
+                <span id="resultName">
+                    -
+                </span>
+
+            </div>
+
+
+
+            <div class="detail-row">
+
+                <strong>
+                    Price
+                </strong>
+
+                <span>
+                    Rs.
+                    <span id="resultPrice">
+                        -
+                    </span>
+                </span>
+
+            </div>
+
+
+
+            <div class="detail-row">
+
+                <strong>
+                    Discount
+                </strong>
+
+                <span>
+                    Rs.
+                    <span id="resultDiscount">
+                        -
+                    </span>
+                </span>
+
+            </div>
+
+
+
+            <div class="detail-row last-price">
+
+                <strong>
+                    Last Price
+                </strong>
+
+                <span>
+                    Rs.
+                    <span id="resultLastPrice">
+                        -
+                    </span>
+                </span>
+
+            </div>
+
 
         </div>
+
 
     </div>
 
 
+
+    <!-- JavaScript -->
+
     <script src="script.js"></script>
+
 
 </body>
 
