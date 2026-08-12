@@ -1,6 +1,6 @@
-/* =========================================
+/* =====================================
    RESET
-========================================= */
+===================================== */
 
 * {
     box-sizing: border-box;
@@ -11,6 +11,8 @@ body {
 
     margin: 0;
 
+    min-height: 100vh;
+
     font-family:
         "Segoe UI",
         Arial,
@@ -20,28 +22,26 @@ body {
         linear-gradient(
             135deg,
             #e8f5e9,
-            #f8fff8
+            #f7fff8
         );
 
     color: #26352a;
-
-    min-height: 100vh;
 
 }
 
 
 
-/* =========================================
-   MAIN PAGE
-========================================= */
+/* =====================================
+   CONTAINER
+===================================== */
 
-.page {
+.container {
 
     width: 92%;
 
     max-width: 700px;
 
-    margin: 0 auto;
+    margin: auto;
 
     padding: 45px 0;
 
@@ -49,9 +49,9 @@ body {
 
 
 
-/* =========================================
+/* =====================================
    HEADER
-========================================= */
+===================================== */
 
 .header {
 
@@ -59,18 +59,18 @@ body {
 
     align-items: center;
 
-    gap: 18px;
+    gap: 17px;
 
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 
 }
 
 
 .logo {
 
-    width: 65px;
+    width: 64px;
 
-    height: 65px;
+    height: 64px;
 
     display: flex;
 
@@ -78,7 +78,7 @@ body {
 
     justify-content: center;
 
-    background: #ffffff;
+    background: white;
 
     border-radius: 18px;
 
@@ -95,9 +95,9 @@ body {
 
     margin: 0;
 
-    font-size: 32px;
-
     color: #176b2c;
+
+    font-size: 32px;
 
 }
 
@@ -106,34 +106,39 @@ body {
 
     margin: 5px 0 0;
 
-    color: #718078;
+    color: #78857c;
 
-    font-size: 15px;
+    font-size: 14px;
 
 }
 
 
 
-/* =========================================
-   SEARCH CARD
-========================================= */
+/* =====================================
+   CARD
+===================================== */
 
-.search-card {
+.card {
 
-    background: #ffffff;
+    background: white;
 
     border-radius: 20px;
 
     padding: 28px;
 
+    margin-bottom: 20px;
+
     box-shadow:
         0 10px 35px
         rgba(28, 91, 45, 0.10);
 
-    margin-bottom: 22px;
-
 }
 
+
+
+/* =====================================
+   SEARCH
+===================================== */
 
 .search-card h2 {
 
@@ -146,19 +151,16 @@ body {
 }
 
 
-.search-description {
-
-    color: #7b887e;
+.description {
 
     margin: 7px 0 20px;
 
+    color: #7c897f;
+
+    font-size: 14px;
+
 }
 
-
-
-/* =========================================
-   SEARCH BOX
-========================================= */
 
 .search-box {
 
@@ -175,15 +177,13 @@ body {
 
     height: 52px;
 
-    padding: 0 17px;
+    padding: 0 16px;
 
-    border: 2px solid #e0e8e2;
+    border: 2px solid #dfe8e1;
 
     border-radius: 12px;
 
     font-size: 16px;
-
-    color: #26352a;
 
     transition: 0.2s;
 
@@ -216,7 +216,7 @@ body {
     background:
         linear-gradient(
             135deg,
-            #2d8c43,
+            #2d9146,
             #176b2c
         );
 
@@ -245,11 +245,11 @@ body {
 
 
 
-/* =========================================
-   DATA STATUS
-========================================= */
+/* =====================================
+   STATUS
+===================================== */
 
-.data-update {
+.status-row {
 
     display: flex;
 
@@ -268,7 +268,7 @@ body {
 
 .refresh-button {
 
-    border: 1px solid #d9e6dc;
+    border: 1px solid #d7e5da;
 
     background: #f5faf6;
 
@@ -276,7 +276,7 @@ body {
 
     border-radius: 8px;
 
-    padding: 7px 12px;
+    padding: 7px 13px;
 
     cursor: pointer;
 
@@ -291,31 +291,11 @@ body {
 
 
 
-/* =========================================
-   RESULT CARD
-========================================= */
+/* =====================================
+   RESULT HEADING
+===================================== */
 
-.result-card {
-
-    background: #ffffff;
-
-    border-radius: 20px;
-
-    padding: 28px;
-
-    box-shadow:
-        0 10px 35px
-        rgba(28, 91, 45, 0.10);
-
-}
-
-
-
-/* =========================================
-   RESULT TITLE
-========================================= */
-
-.result-title {
+.result-heading {
 
     display: flex;
 
@@ -349,7 +329,7 @@ body {
 }
 
 
-.result-title h2 {
+.result-heading h2 {
 
     margin: 0;
 
@@ -360,11 +340,11 @@ body {
 }
 
 
-.result-title p {
+.result-heading p {
 
     margin: 3px 0 0;
 
-    color: #8a958d;
+    color: #89958c;
 
     font-size: 13px;
 
@@ -372,13 +352,13 @@ body {
 
 
 
-/* =========================================
+/* =====================================
    TABLE
-========================================= */
+===================================== */
 
 .tree-table {
 
-    border: 1px solid #e1e9e3;
+    border: 1px solid #dfe8e1;
 
     border-radius: 14px;
 
@@ -391,13 +371,12 @@ body {
 
     display: grid;
 
-    grid-template-columns:
-        45% 55%;
+    grid-template-columns: 44% 56%;
 
-    min-height: 57px;
+    min-height: 58px;
 
     border-bottom:
-        1px solid #e7eee9;
+        1px solid #e5ece7;
 
 }
 
@@ -409,7 +388,7 @@ body {
 }
 
 
-.label {
+.table-label {
 
     display: flex;
 
@@ -421,14 +400,14 @@ body {
 
     color: #607065;
 
-    font-weight: 600;
-
     font-size: 14px;
+
+    font-weight: 600;
 
 }
 
 
-.value {
+.table-value {
 
     display: flex;
 
@@ -438,7 +417,9 @@ body {
 
     padding: 14px 17px;
 
-    color: #243b2a;
+    color: #263b2b;
+
+    font-size: 15px;
 
     font-weight: 600;
 
@@ -450,9 +431,9 @@ body {
 
 
 
-/* =========================================
+/* =====================================
    DISCOUNT
-========================================= */
+===================================== */
 
 .discount {
 
@@ -462,23 +443,23 @@ body {
 
 
 
-/* =========================================
+/* =====================================
    LAST PRICE
-========================================= */
+===================================== */
 
 .last-price-row {
 
     background:
         linear-gradient(
             90deg,
-            #e9f7ec,
+            #e8f6eb,
             #f5fbf6
         );
 
 }
 
 
-.last-price-row .label {
+.last-price-row .table-label {
 
     background: transparent;
 
@@ -493,7 +474,7 @@ body {
 
     color: #176b2c;
 
-    font-size: 19px;
+    font-size: 20px;
 
     font-weight: 800;
 
@@ -501,32 +482,32 @@ body {
 
 
 
-/* =========================================
+/* =====================================
    FOOTER
-========================================= */
+===================================== */
 
-.footer {
+footer {
 
     text-align: center;
-
-    margin-top: 25px;
 
     color: #829087;
 
     font-size: 12px;
 
+    padding: 5px;
+
 }
 
 
 
-/* =========================================
+/* =====================================
    MOBILE
-========================================= */
+===================================== */
 
 @media (max-width: 600px) {
 
 
-    .page {
+    .container {
 
         width: 94%;
 
@@ -553,8 +534,7 @@ body {
     }
 
 
-    .search-card,
-    .result-card {
+    .card {
 
         padding: 20px;
 
@@ -577,7 +557,7 @@ body {
     }
 
 
-    .data-update {
+    .status-row {
 
         flex-direction: column;
 
@@ -588,23 +568,29 @@ body {
     }
 
 
-    .table-row {
+    .refresh-button {
 
-        grid-template-columns:
-            42% 58%;
+        width: 100%;
 
     }
 
 
-    .label,
-    .value {
+    .table-row {
+
+        grid-template-columns: 42% 58%;
+
+    }
+
+
+    .table-label,
+    .table-value {
 
         padding: 13px 12px;
 
     }
 
 
-    .value {
+    .table-value {
 
         font-size: 14px;
 

@@ -3,12 +3,10 @@
 // ==========================================
 //
 // IMPORTANT:
-// Replace the URL below with your
-// Google Sheets published CSV URL.
+// Replace the text below with your
+// Google Sheets "Published to web" CSV URL.
 //
-// Example:
-// https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv
-//
+// ==========================================
 
 const SHEET_URL =
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYgaJKKo99E8odjwr89I8Lg7JmcweMX1fAn9qpU-9uI11apE1hU2FILxbnUvRuy8ynEvczB0g1llnD/pub?output=csv";
@@ -24,34 +22,22 @@ let trees = [];
 
 
 // ==========================================
-// LOAD DATA FROM GOOGLE SHEETS
+// LOAD GOOGLE SHEET
 // ==========================================
 
 async function loadTrees() {
 
+    const status =
+        document.getElementById("dataStatus");
+
+
     try {
 
-
-        // Show loading message
-
-        const status =
-            document.getElementById(
-                "dataStatus"
-            );
+        status.textContent =
+            "🔄 Updating data...";
 
 
-        if (status) {
-
-            status.textContent =
-                "🔄 Updating data...";
-
-        }
-
-
-
-        // ==================================
-        // PREVENT BROWSER CACHE
-        // ==================================
+        // Prevent browser cache
 
         const separator =
             SHEET_URL.includes("?")
@@ -66,10 +52,7 @@ async function loadTrees() {
             Date.now();
 
 
-
-        // ==================================
-        // GET GOOGLE SHEET
-        // ==================================
+        // Download Google Sheet CSV
 
         const response =
             await fetch(
@@ -80,86 +63,53 @@ async function loadTrees() {
             );
 
 
-
-        // Check response
-
         if (!response.ok) {
 
             throw new Error(
-                "Could not load Google Sheet."
+                "Could not load Google Sheet"
             );
 
         }
 
 
-
-        // ==================================
-        // READ CSV
-        // ==================================
+        // Read CSV
 
         const csvText =
             await response.text();
 
 
-
-        // ==================================
-        // CONVERT CSV TO DATA
-        // ==================================
+        // Convert CSV to tree data
 
         trees =
             parseCSV(csvText);
 
 
-
         console.log(
-            "Tree data loaded:",
+            "Trees loaded:",
             trees.length
         );
 
 
+        // Update status
 
-        // ==================================
-        // SHOW UPDATE TIME
-        // ==================================
-
-        if (status) {
-
-            const currentTime =
-                new Date()
-                    .toLocaleTimeString();
+        const time =
+            new Date()
+                .toLocaleTimeString();
 
 
-            status.textContent =
-                "✅ Data updated: " +
-                currentTime;
-
-        }
+        status.textContent =
+            "✅ Data updated: " + time;
 
 
     }
 
-
     catch (error) {
 
-
-        console.error(
-            "Error loading tree data:",
-            error
-        );
+        console.error(error);
 
 
-        const status =
-            document.getElementById(
-                "dataStatus"
-            );
-
-
-        if (status) {
-
-            status.textContent =
-                "⚠️ Could not update data";
-
-        }
+        status.textContent =
+            "⚠️ Data update failed";
 
     }
 
@@ -173,15 +123,13 @@ async function loadTrees() {
 
 function parseCSV(csvText) {
 
-
     const lines =
         csvText
             .trim()
             .split(/\r?\n/);
 
 
-
-    // If there is no data
+    // No data
 
     if (lines.length <= 1) {
 
@@ -190,11 +138,9 @@ function parseCSV(csvText) {
     }
 
 
-
     // Remove header
 
     lines.shift();
-
 
 
     // Convert rows
@@ -209,52 +155,35 @@ function parseCSV(csvText) {
         .map(
             line => {
 
-
-                /*
-                 * For our simple CSV format:
-                 *
-                 * Tree Number
-                 * Tree Name
-                 * Price
-                 * Discount
-                 */
-
                 const columns =
                     line.split(",");
 
 
-
                 return {
 
-
                     number:
-                        columns[0]
-                            ?.trim() || "",
-
+                        (columns[0] || "")
+                            .trim(),
 
                     name:
-                        columns[1]
-                            ?.trim() || "",
-
+                        (columns[1] || "")
+                            .trim(),
 
                     price:
                         Number(
-                            columns[2]
-                                ?.trim() || 0
+                            (columns[2] || "0")
+                                .trim()
                         ),
-
 
                     discount:
                         Number(
-                            columns[3]
-                                ?.trim() || 0
+                            (columns[3] || "0")
+                                .trim()
                         )
-
 
                 };
 
             }
-
         );
 
 }
@@ -267,23 +196,19 @@ function parseCSV(csvText) {
 
 function searchTree() {
 
+    const input =
+        document.getElementById(
+            "treeNumber"
+        );
 
-    // Get entered number
 
     const number =
-        document
-            .getElementById(
-                "treeNumber"
-            )
-            .value
-            .trim();
-
+        input.value.trim();
 
 
     // Empty search
 
     if (!number) {
-
 
         clearResult();
 
@@ -296,10 +221,11 @@ function searchTree() {
             "Please enter a Tree Number.";
 
 
+        input.focus();
+
         return;
 
     }
-
 
 
     // Find tree
@@ -314,7 +240,6 @@ function searchTree() {
         );
 
 
-
     // ==================================
     // TREE FOUND
     // ==================================
@@ -322,15 +247,10 @@ function searchTree() {
     if (tree) {
 
 
-        // Calculate last price
-
         const lastPrice =
             tree.price -
             tree.discount;
 
-
-
-        // Tree Number
 
         document
             .getElementById(
@@ -340,9 +260,6 @@ function searchTree() {
             tree.number;
 
 
-
-        // Tree Name
-
         document
             .getElementById(
                 "resultName"
@@ -351,43 +268,36 @@ function searchTree() {
             tree.name;
 
 
-
-        // Price
-
         document
             .getElementById(
                 "resultPrice"
             )
             .textContent =
-            tree.price
-                .toLocaleString();
+            formatNumber(
+                tree.price
+            );
 
-
-
-        // Discount
 
         document
             .getElementById(
                 "resultDiscount"
             )
             .textContent =
-            tree.discount
-                .toLocaleString();
+            formatNumber(
+                tree.discount
+            );
 
-
-
-        // Last Price
 
         document
             .getElementById(
                 "resultLastPrice"
             )
             .textContent =
-            lastPrice
-                .toLocaleString();
+            formatNumber(
+                lastPrice
+            );
 
     }
-
 
 
     // ==================================
@@ -395,7 +305,6 @@ function searchTree() {
     // ==================================
 
     else {
-
 
         clearResult();
 
@@ -414,57 +323,79 @@ function searchTree() {
 
 
 // ==========================================
-// CLEAR RESULT
+// NUMBER FORMAT
 // ==========================================
 
-function clearResult() {
+function formatNumber(number) {
 
-
-    document
-        .getElementById(
-            "resultNumber"
-        )
-        .textContent =
-        "-";
-
-
-    document
-        .getElementById(
-            "resultName"
-        )
-        .textContent =
-        "-";
-
-
-    document
-        .getElementById(
-            "resultPrice"
-        )
-        .textContent =
-        "-";
-
-
-    document
-        .getElementById(
-            "resultDiscount"
-        )
-        .textContent =
-        "-";
-
-
-    document
-        .getElementById(
-            "resultLastPrice"
-        )
-        .textContent =
-        "-";
+    return Number(number)
+        .toLocaleString("en-US");
 
 }
 
 
 
 // ==========================================
-// ENTER KEY
+// CLEAR RESULT
+// ==========================================
+
+function clearResult() {
+
+    document
+        .getElementById(
+            "resultNumber"
+        )
+        .textContent = "-";
+
+
+    document
+        .getElementById(
+            "resultName"
+        )
+        .textContent = "-";
+
+
+    document
+        .getElementById(
+            "resultPrice"
+        )
+        .textContent = "-";
+
+
+    document
+        .getElementById(
+            "resultDiscount"
+        )
+        .textContent = "-";
+
+
+    document
+        .getElementById(
+            "resultLastPrice"
+        )
+        .textContent = "-";
+
+}
+
+
+
+// ==========================================
+// SEARCH BUTTON
+// ==========================================
+
+document
+    .getElementById(
+        "searchButton"
+    )
+    .addEventListener(
+        "click",
+        searchTree
+    );
+
+
+
+// ==========================================
+// ENTER KEY SEARCH
 // ==========================================
 
 document
@@ -475,15 +406,11 @@ document
         "keydown",
         function(event) {
 
-
             if (
-                event.key ===
-                "Enter"
+                event.key === "Enter"
             ) {
 
-
                 event.preventDefault();
-
 
                 searchTree();
 
@@ -498,12 +425,14 @@ document
 // REFRESH BUTTON
 // ==========================================
 
-function refreshData() {
-
-
-    loadTrees();
-
-}
+document
+    .getElementById(
+        "refreshButton"
+    )
+    .addEventListener(
+        "click",
+        loadTrees
+    );
 
 
 
@@ -511,7 +440,9 @@ function refreshData() {
 // AUTOMATIC REFRESH
 // ==========================================
 //
-// 30 seconds = 30000 milliseconds
+// Every 5 seconds
+//
+// 5000 milliseconds = 5 seconds
 //
 
 setInterval(
@@ -522,7 +453,7 @@ setInterval(
 
 
 // ==========================================
-// LOAD DATA WHEN PAGE OPENS
+// LOAD DATA WHEN WEBSITE OPENS
 // ==========================================
 
 loadTrees();
