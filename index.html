@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tree Search System</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌳 Tree Search System</h1>
+
+        <p class="subtitle">
+            Enter the Tree Number to find tree details
+        </p>
+
+        <!-- Search Section -->
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="treeNumber"
+                placeholder="Enter Tree Number"
+            >
+
+            <button onclick="searchTree()">
+                Search
+            </button>
+
+        </div>
+
+        <!-- Result Section -->
+        <div id="result" class="result">
+
+            <h2>Tree Details</h2>
+
+            <p>
+                <strong>Tree Number:</strong>
+                <span id="resultNumber">-</span>
+            </p>
+
+            <p>
+                <strong>Tree Name:</strong>
+                <span id="resultName">-</span>
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                Rs. <span id="resultPrice">-</span>
+            </p>
+
+            <p>
+                <strong>Discount:</strong>
+                Rs. <span id="resultDiscount">-</span>
+            </p>
+
+            <p>
+                <strong>Last Price:</strong>
+                Rs. <span id="resultLastPrice">-</span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
