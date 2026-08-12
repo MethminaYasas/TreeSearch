@@ -516,7 +516,7 @@ function refreshData() {
 
 setInterval(
     loadTrees,
-    30000
+    5000
 );
 
 

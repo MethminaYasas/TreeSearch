@@ -10,9 +10,8 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Tree Search System</title>
+    <title>Tree Search</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -20,163 +19,218 @@
 
 <body>
 
-
-    <div class="container">
-
-
-        <!-- ========================= -->
-        <!-- TITLE -->
-        <!-- ========================= -->
-
-        <h1>
-            🌳 Tree Search System
-        </h1>
+    <div class="page">
 
 
-        <p class="subtitle">
-            Enter the Tree Number to find tree details
-        </p>
+        <!-- HEADER -->
 
+        <div class="header">
 
+            <div class="logo">
+                🌳
+            </div>
 
-        <!-- ========================= -->
-        <!-- SEARCH -->
-        <!-- ========================= -->
+            <div>
 
-        <div class="search-box">
+                <h1>Tree Search</h1>
 
+                <p>
+                    Find tree information quickly
+                </p>
 
-            <input
-                type="text"
-                id="treeNumber"
-                placeholder="Enter Tree Number"
-                autocomplete="off"
-            >
-
-
-            <button
-                onclick="searchTree()"
-            >
-                Search
-            </button>
-
+            </div>
 
         </div>
 
 
 
-        <!-- ========================= -->
-        <!-- DATA STATUS -->
-        <!-- ========================= -->
+        <!-- SEARCH CARD -->
 
-        <div class="data-update">
-
-
-            <span id="dataStatus">
-                Loading data...
-            </span>
-
-
-            <button
-                onclick="refreshData()"
-            >
-                🔄 Refresh Data
-            </button>
-
-
-        </div>
-
-
-
-        <!-- ========================= -->
-        <!-- RESULT -->
-        <!-- ========================= -->
-
-        <div class="result">
-
+        <div class="search-card">
 
             <h2>
-                Tree Details
+                🔍 Search Tree
             </h2>
 
+            <p class="search-description">
+                Enter the tree number to view details
+            </p>
 
-            <div class="detail-row">
 
-                <strong>
-                    Tree Number
-                </strong>
+            <div class="search-box">
 
-                <span id="resultNumber">
-                    -
+                <input
+                    type="text"
+                    id="treeNumber"
+                    placeholder="Enter Tree Number"
+                    autocomplete="off"
+                >
+
+
+                <button onclick="searchTree()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+
+            <div class="data-update">
+
+                <span id="dataStatus">
+                    Loading data...
                 </span>
+
+
+                <button
+                    class="refresh-button"
+                    onclick="refreshData()"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RESULT CARD -->
+
+        <div class="result-card">
+
+            <div class="result-title">
+
+                <div class="result-icon">
+                    🌿
+                </div>
+
+                <div>
+
+                    <h2>
+                        Tree Details
+                    </h2>
+
+                    <p>
+                        Search result
+                    </p>
+
+                </div>
 
             </div>
 
 
 
-            <div class="detail-row">
+            <!-- TABLE -->
 
-                <strong>
-                    Tree Name
-                </strong>
-
-                <span id="resultName">
-                    -
-                </span>
-
-            </div>
+            <div class="tree-table">
 
 
+                <div class="table-row">
 
-            <div class="detail-row">
+                    <div class="label">
+                        Tree Number
+                    </div>
 
-                <strong>
-                    Price
-                </strong>
-
-                <span>
-                    Rs.
-                    <span id="resultPrice">
+                    <div
+                        class="value"
+                        id="resultNumber"
+                    >
                         -
-                    </span>
-                </span>
+                    </div>
 
-            </div>
-
+                </div>
 
 
-            <div class="detail-row">
 
-                <strong>
-                    Discount
-                </strong>
+                <div class="table-row">
 
-                <span>
-                    Rs.
-                    <span id="resultDiscount">
+                    <div class="label">
+                        Tree Name
+                    </div>
+
+                    <div
+                        class="value"
+                        id="resultName"
+                    >
                         -
-                    </span>
-                </span>
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-row">
+
+                    <div class="label">
+                        Price
+                    </div>
+
+                    <div class="value">
+
+                        Rs.
+                        <span id="resultPrice">
+                            -
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-row">
+
+                    <div class="label">
+                        Discount
+                    </div>
+
+                    <div class="value discount">
+
+                        Rs.
+                        <span id="resultDiscount">
+                            -
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LAST PRICE -->
+
+                <div class="table-row last-price-row">
+
+                    <div class="label">
+                        Last Price
+                    </div>
+
+                    <div class="value last-price">
+
+                        Rs.
+                        <span id="resultLastPrice">
+                            -
+                        </span>
+
+                    </div>
+
+                </div>
+
 
             </div>
 
 
+        </div>
 
-            <div class="detail-row last-price">
 
-                <strong>
-                    Last Price
-                </strong>
 
-                <span>
-                    Rs.
-                    <span id="resultLastPrice">
-                        -
-                    </span>
-                </span>
+        <!-- FOOTER -->
 
-            </div>
+        <div class="footer">
 
+            🌱 Tree Information System
 
         </div>
 
@@ -184,11 +238,7 @@
     </div>
 
 
-
-    <!-- JavaScript -->
-
     <script src="script.js"></script>
-
 
 </body>
 
