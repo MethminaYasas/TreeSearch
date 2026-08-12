@@ -7,7 +7,6 @@
 
     <title>Tree Search System</title>
 
-    <!-- Connect CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,13 +20,16 @@
             Enter the Tree Number to find tree details
         </p>
 
-        <!-- Search Section -->
+
+        <!-- Search -->
+
         <div class="search-box">
 
             <input
                 type="text"
                 id="treeNumber"
                 placeholder="Enter Tree Number"
+                autocomplete="off"
             >
 
             <button onclick="searchTree()">
@@ -36,8 +38,10 @@
 
         </div>
 
-        <!-- Result Section -->
-        <div id="result" class="result">
+
+        <!-- Result -->
+
+        <div class="result">
 
             <h2>Tree Details</h2>
 
@@ -61,7 +65,7 @@
                 Rs. <span id="resultDiscount">-</span>
             </p>
 
-            <p>
+            <p class="last-price">
                 <strong>Last Price:</strong>
                 Rs. <span id="resultLastPrice">-</span>
             </p>
@@ -70,7 +74,7 @@
 
     </div>
 
-    <!-- Connect JavaScript file -->
+
     <script src="script.js"></script>
 
 </body>

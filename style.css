@@ -1,40 +1,39 @@
-/* Page */
+* {
+    box-sizing: border-box;
+}
+
 
 body {
     margin: 0;
-    padding: 0;
 
     font-family: Arial, sans-serif;
 
-    background-color: #f2f7f2;
+    background: #eef7ef;
 
     color: #333;
 }
 
 
-/* Main container */
-
 .container {
     width: 90%;
-    max-width: 600px;
 
-    margin: 80px auto;
+    max-width: 650px;
 
-    background-color: white;
+    margin: 70px auto;
 
-    padding: 30px;
+    background: white;
+
+    padding: 35px;
 
     border-radius: 15px;
 
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-
-    text-align: center;
 }
 
 
-/* Main heading */
-
 h1 {
+    text-align: center;
+
     color: #176b2c;
 
     margin-bottom: 10px;
@@ -42,53 +41,53 @@ h1 {
 
 
 .subtitle {
+    text-align: center;
+
     color: #666;
 
     margin-bottom: 30px;
 }
 
 
-/* Search area */
+/* Search box */
 
 .search-box {
     display: flex;
 
     gap: 10px;
 
-    justify-content: center;
+    margin-top: 20px;
 }
 
 
 .search-box input {
-    width: 60%;
+    flex: 1;
 
-    padding: 14px;
+    padding: 15px;
 
     border: 2px solid #ccc;
 
     border-radius: 8px;
 
-    font-size: 16px;
+    font-size: 17px;
 }
 
 
 .search-box input:focus {
-    border-color: #176b2c;
-
     outline: none;
+
+    border-color: #176b2c;
 }
 
 
-/* Search button */
-
 .search-box button {
-    padding: 14px 20px;
+    padding: 15px 25px;
 
     border: none;
 
     border-radius: 8px;
 
-    background-color: #176b2c;
+    background: #176b2c;
 
     color: white;
 
@@ -99,7 +98,7 @@ h1 {
 
 
 .search-box button:hover {
-    background-color: #0e4d1e;
+    background: #0e4d1e;
 }
 
 
@@ -110,11 +109,9 @@ h1 {
 
     padding: 20px;
 
-    background-color: #f5faf5;
+    background: #f5faf5;
 
     border-radius: 10px;
-
-    text-align: left;
 }
 
 
@@ -123,16 +120,20 @@ h1 {
 
     color: #176b2c;
 
+    margin-top: 0;
+
     margin-bottom: 20px;
 }
 
 
 .result p {
-    font-size: 17px;
+    padding: 12px;
 
-    padding: 8px;
+    margin: 0;
 
     border-bottom: 1px solid #ddd;
+
+    font-size: 17px;
 }
 
 
@@ -140,4 +141,43 @@ h1 {
     float: right;
 
     font-weight: bold;
+}
+
+
+.last-price {
+    font-size: 19px !important;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+
+        margin: 25px auto;
+
+        padding: 20px;
+    }
+
+
+    .search-box {
+        flex-direction: column;
+    }
+
+
+    .search-box button {
+        width: 100%;
+    }
+
+
+    .result span {
+        float: none;
+
+        display: block;
+
+        margin-top: 5px;
+    }
+
 }

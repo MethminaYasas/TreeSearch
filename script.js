@@ -1,105 +1,231 @@
-// Tree data
-const trees = [
+// ==========================================
+// GOOGLE SHEET URL
+// ==========================================
 
-    {
-        number: "001",
-        name: "Mango",
-        price: 5000,
-        discount: 500,
-        lastPrice: 4500
-    },
-
-    {
-        number: "002",
-        name: "Coconut",
-        price: 3000,
-        discount: 300,
-        lastPrice: 2700
-    },
-
-    {
-        number: "003",
-        name: "Jackfruit",
-        price: 7000,
-        discount: 700,
-        lastPrice: 6300
-    },
-
-    {
-        number: "004",
-        name: "Avocado",
-        price: 6000,
-        discount: 600,
-        lastPrice: 5400
-    },
-
-    {
-        number: "005",
-        name: "Papaya",
-        price: 2500,
-        discount: 250,
-        lastPrice: 2250
-    }
-
-];
+const SHEET_URL =
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYgaJKKo99E8odjwr89I8Lg7JmcweMX1fAn9qpU-9uI11apE1hU2FILxbnUvRuy8ynEvczB0g1llnD/pub?output=csv";
 
 
-// Search function
-
-function searchTree() {
-
-    // Get number entered by user
-
-    const number =
-        document.getElementById("treeNumber").value.trim();
+let trees = [];
 
 
-    // Find matching tree
+// ==========================================
+// LOAD GOOGLE SHEET
+// ==========================================
 
-    const tree = trees.find(
-        item => item.number === number
-    );
+async function loadTrees() {
+
+    try {
+
+        const response =
+            await fetch(SHEET_URL);
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Could not load Google Sheet"
+            );
+
+        }
 
 
-    // If tree is found
+        const csvText =
+            await response.text();
 
-    if (tree) {
 
-        document.getElementById("resultNumber").textContent =
-            tree.number;
+        trees =
+            parseCSV(csvText);
 
-        document.getElementById("resultName").textContent =
-            tree.name;
 
-        document.getElementById("resultPrice").textContent =
-            tree.price.toLocaleString();
-
-        document.getElementById("resultDiscount").textContent =
-            tree.discount.toLocaleString();
-
-        document.getElementById("resultLastPrice").textContent =
-            tree.lastPrice.toLocaleString();
+        console.log(
+            "Trees loaded:",
+            trees.length
+        );
 
     }
 
-    // If tree is not found
+    catch (error) {
 
-    else {
+        console.error(error);
 
-        document.getElementById("resultNumber").textContent =
-            "-";
+        document
+            .getElementById("resultName")
+            .textContent =
+            "Unable to load tree data.";
 
-        document.getElementById("resultName").textContent =
-            "Tree Not Found";
-
-        document.getElementById("resultPrice").textContent =
-            "-";
-
-        document.getElementById("resultDiscount").textContent =
-            "-";
-
-        document.getElementById("resultLastPrice").textContent =
-            "-";
     }
 
 }
+
+
+// ==========================================
+// READ CSV
+// ==========================================
+
+function parseCSV(csvText) {
+
+    const lines =
+        csvText
+            .trim()
+            .split(/\r?\n/);
+
+
+    // Remove header
+
+    lines.shift();
+
+
+    return lines
+        .filter(
+            line => line.trim() !== ""
+        )
+        .map(line => {
+
+            const columns =
+                line.split(",");
+
+
+            return {
+
+                number:
+                    columns[0].trim(),
+
+                name:
+                    columns[1].trim(),
+
+                price:
+                    Number(
+                        columns[2].trim()
+                    ),
+
+                discount:
+                    Number(
+                        columns[3].trim()
+                    )
+
+            };
+
+        });
+
+}
+
+
+// ==========================================
+// SEARCH TREE
+// ==========================================
+
+function searchTree() {
+
+    const number =
+        document
+            .getElementById("treeNumber")
+            .value
+            .trim();
+
+
+    const tree =
+        trees.find(
+            item => item.number === number
+        );
+
+
+    if (tree) {
+
+        const lastPrice =
+            tree.price - tree.discount;
+
+
+        document
+            .getElementById("resultNumber")
+            .textContent =
+            tree.number;
+
+
+        document
+            .getElementById("resultName")
+            .textContent =
+            tree.name;
+
+
+        document
+            .getElementById("resultPrice")
+            .textContent =
+            tree.price.toLocaleString();
+
+
+        document
+            .getElementById("resultDiscount")
+            .textContent =
+            tree.discount.toLocaleString();
+
+
+        document
+            .getElementById("resultLastPrice")
+            .textContent =
+            lastPrice.toLocaleString();
+
+    }
+
+    else {
+
+        document
+            .getElementById("resultNumber")
+            .textContent =
+            "-";
+
+
+        document
+            .getElementById("resultName")
+            .textContent =
+            "Tree Not Found";
+
+
+        document
+            .getElementById("resultPrice")
+            .textContent =
+            "-";
+
+
+        document
+            .getElementById("resultDiscount")
+            .textContent =
+            "-";
+
+
+        document
+            .getElementById("resultLastPrice")
+            .textContent =
+            "-";
+
+    }
+
+}
+
+
+// ==========================================
+// PRESS ENTER TO SEARCH
+// ==========================================
+
+document
+    .getElementById("treeNumber")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                searchTree();
+
+            }
+
+        }
+    );
+
+
+// ==========================================
+// LOAD DATA WHEN PAGE OPENS
+// ==========================================
+
+loadTrees();
